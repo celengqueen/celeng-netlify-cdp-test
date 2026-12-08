@@ -1,1 +1,1 @@
-{"name":"celeng-netlify-cdp-test","private":true,"scripts":{"build":"node build.js"},"version":"1.0.0"}
+{"name":"celeng-netlify-cdp-test","private":true,"scripts":{"build":"node build.js"},"version":"1.0.0","dependencies":{"@netlify/database":"latest"}}
