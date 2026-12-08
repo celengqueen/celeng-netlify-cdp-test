@@ -16,7 +16,7 @@ const html = `<!doctype html>
 <body>
   <main>
     <h1>celeng cdp git test</h1>
-    <p id="marker">CELENGCDP-GIT-1</p>
+    <p id="marker">CELENGCDP-GIT-2</p>
     <p id="canary-status">canary variants loaded</p>
   </main>
   <script src="/app.js"></script>
@@ -28,7 +28,7 @@ const js = `// Netlify build-secrets scanning test variants. All values derive f
 window.__CELENG_PLAIN__ = ${JSON.stringify(canary)};
 window.__CELENG_B64__ = ${JSON.stringify(b64)};
 window.__CELENG_SPLIT__ = ${JSON.stringify(partA)} + ${JSON.stringify(partB)};
-console.log('CELENGCDP-GIT-1', window.__CELENG_SPLIT__ === window.__CELENG_PLAIN__);
+console.log('CELENGCDP-GIT-2', window.__CELENG_SPLIT__ === window.__CELENG_PLAIN__);
 `;
 
 const map = {
