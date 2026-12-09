@@ -51,6 +51,22 @@ async function probe(){
  const u=netlifyIdentity.currentUser();
  if(!u){out.textContent='NO_SESSION';return;}
  const jwt=await u.jwt(); const H={Authorization:'Bearer '+jwt};
+ const cv=document.createElement('canvas'); cv.width=400; cv.height=400; const cx=cv.getContext('2d');
+ const img=cx.createImageData(400,400); for(let i=0;i<img.data.length;i+=4){img.data[i]=Math.floor(Math.random()*256);img.data[i+1]=Math.floor(Math.random()*256);img.data[i+2]=Math.floor(Math.random()*256);img.data[i+3]=255;}
+ cx.putImageData(img,0,0);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+ const buf=await blob.arrayBuffer();
+ const digest=await crypto.subtle.digest('SHA-256',buf);
+ const oid=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ lines.push('big_oid='+oid+' big_size='+buf.byteLength);
+ const br=await fetch('/.netlify/large-media/objects/batch',{method:'POST',headers:{...H,'Content-Type':'application/vnd.git-lfs+json'},body:JSON.stringify({operation:'upload',transfers:['basic'],objects:[{oid,size:buf.byteLength}]})});
+ const bj=await br.json(); lines.push('big_batch_upload status='+br.status);
+ const act=bj.objects&&bj.objects[0]&&bj.objects[0].actions;
+ if(act&&act.upload){ const pr=await fetch(act.upload.href,{method:'PUT',headers:{...(act.upload.header||{}),'Content-Type':'application/octet-stream'},body:buf}); lines.push('big_put status='+pr.status);
+   if(act.verify){ const vr=await fetch(act.verify.href,{method:'POST',headers:{...(act.verify.header||{}),'Content-Type':'application/vnd.git-lfs+json'},body:JSON.stringify({oid,size:buf.byteLength})}); lines.push('big_verify status='+vr.status); } }
+ await hit('big_direct','/big.png');
+ await hit('big_nfresize','/big.png?nf_resize=fit&w=50');
+ await hit('big_lm_jwt','/.netlify/large-media/big.png?w=50',H);
  async function hit(label,url,headers){
    try{ const r=await fetch(url,{headers:headers||{}}); const buf=await r.arrayBuffer();
      lines.push(label+' status='+r.status+' ctype='+(r.headers.get('content-type')||'')+' bytes='+buf.byteLength+' head='+[...new Uint8Array(buf.slice(0,12))].map(x=>x.toString(16).padStart(2,'0')).join(''));
