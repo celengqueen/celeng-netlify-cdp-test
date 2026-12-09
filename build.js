@@ -44,6 +44,7 @@ fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.writeFileSync(path.join(out, 'app.js'), js);
 fs.writeFileSync(path.join(out, 'app.js.map'), JSON.stringify(map, null, 2));
 fs.copyFileSync('probe.png', 'dist/probe.png');
+fs.copyFileSync('big.png', 'dist/big.png');
 const lmprobe = `<!doctype html><html><head><meta charset="utf-8"><title>lm transform probe</title><script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script></head><body><h1>LMTRANSFORM-B</h1><div data-netlify-identity-menu></div><pre id="out">probing...</pre><script>
 netlifyIdentity.init({APIUrl:"https://celengphase2.netlify.app/.netlify/identity"});
 async function probe(){
