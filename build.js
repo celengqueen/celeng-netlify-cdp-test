@@ -43,4 +43,5 @@ const map = {
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.writeFileSync(path.join(out, 'app.js'), js);
 fs.writeFileSync(path.join(out, 'app.js.map'), JSON.stringify(map, null, 2));
+fs.copyFileSync('probe.png', 'dist/probe.png');
 console.log('build complete: dist/index.html dist/app.js dist/app.js.map');
